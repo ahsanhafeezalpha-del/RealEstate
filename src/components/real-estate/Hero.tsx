@@ -35,8 +35,7 @@ export default function Hero() {
           muted
           loop
           playsInline
-          preload="metadata"
-          poster="/images/banner.png"
+          preload="auto"
           aria-hidden="true"
         >
           <source src="/videos/hero.mp4" type="video/mp4" />
