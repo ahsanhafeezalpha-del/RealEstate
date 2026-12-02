@@ -1,0 +1,148 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --background: #faf8f5;
+  --foreground: #1a1a1a;
+  --surface: #ffffff;
+  --surface-elevated: #f3efe8;
+  --muted: #efe9df;
+  --muted-foreground: #5f5a54;
+  --border: rgba(26, 26, 26, 0.12);
+  --gold: #c9a96e;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0d0d0d;
+  --foreground: #f5f0e8;
+  --surface: #151515;
+  --surface-elevated: #1b1917;
+  --muted: #211d1a;
+  --muted-foreground: #c8beb1;
+  --border: rgba(245, 240, 232, 0.14);
+  --gold: #c9a96e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: rgba(201, 169, 110, 0.3);
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  * {
+    border-color: var(--border);
+  }
+}
+
+@layer components {
+  .container-luxe {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-luxe text-gold;
+  }
+
+  .section-heading, .section-title {
+    @apply font-serif text-3xl leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-5xl;
+  }
+
+  .section-copy {
+    @apply text-base leading-relaxed text-muted-foreground sm:text-lg;
+  }
+
+  .btn-gold {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[2px] bg-gold px-6 py-3 text-sm font-semibold tracking-wide text-[#151515] transition-all duration-300 hover:bg-gold-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+
+  .btn-outline-luxe {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[2px] border border-border bg-transparent px-6 py-3 text-sm font-semibold tracking-wide text-foreground transition-all duration-300 hover:border-gold hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+
+  .hairline {
+    @apply border-t border-border;
+  }
+
+  /* Back-compat for existing store/admin routes */
+  .btn-primary {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy-950 transition-all duration-200 hover:bg-accent-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-white/15 bg-navy-700 px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:border-accent/60 hover:bg-navy-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-white/70 transition-colors duration-200 hover:bg-white/5 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .card {
+    @apply rounded-2xl border border-white/15 bg-navy-800 shadow-card;
+  }
+  .input {
+    @apply min-h-[44px] w-full rounded-lg border border-white/15 bg-navy-950/60 px-3.5 py-2.5 text-sm text-white transition-colors placeholder:text-white/45 hover:border-white/25 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-white/65;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full border border-white/15 px-2.5 py-1 text-[11px] font-semibold uppercase leading-none tracking-wide;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .glass-panel {
+    @apply border border-white/15 bg-navy-800/80 shadow-card backdrop-blur-xl;
+  }
+  .overlay-animate {
+    @apply animate-fade-in;
+  }
+  .modal-animate {
+    @apply animate-modal-in;
+  }
+  .drawer-animate {
+    @apply animate-slide-in;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+
+
