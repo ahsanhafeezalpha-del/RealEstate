@@ -9,7 +9,7 @@ const inter = Inter({
   weight: ["300", "400", "500", "600", "700"],
   variable: "--font-inter",
   display: "swap",
-});
+}); 
 
 const serif = Cormorant_Garamond({
   subsets: ["latin"],
